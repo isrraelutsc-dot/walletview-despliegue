@@ -1,0 +1,27 @@
+{
+  "name": "walletview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WalletView: dashboard financiero con gráficas de pastel y barras (AVS.03.06.01 Librerías y toolkits)",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~58.0.19",
+    "expo-linear-gradient": "~58.0.4",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-gifted-charts": "^1.4.83",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "WalletView",
+    "slug": "walletview",
+    "version": "1.0.0",
+    "orientation": "portrait"
+  }
+}
