@@ -98,7 +98,10 @@ export default function App() {
 
         <View style={st.tarjeta}>
           <Text style={st.titulo}>Últimos 6 meses</Text>
+          {/* key: al cambiar los datos se vuelve a crear la gráfica; sin esto, con isAnimated las barras
+              conservaban las alturas del mes anterior y solo cambiaban las etiquetas. */}
           <BarChart
+            key={`${mes}-${porMes.map((m) => m.total).join("-")}`}
             data={datosBarras} width={width - 110} height={160} barWidth={28} spacing={16} initialSpacing={10}
             maxValue={maximo * 1.15} noOfSections={4} barBorderRadius={4} isAnimated
             yAxisThickness={0} xAxisThickness={1} xAxisColor="#c5cfe0" rulesColor="#e6ebf3"
