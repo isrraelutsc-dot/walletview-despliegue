@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "WalletView: dashboard financiero con gráficas de pastel y barras (AVS.03.06.01 Librerías y toolkits)",
+  "description": "WalletView: gastos personales con gráficas. Repositorio de empaquetado y despliegue (AVS.04.01.01)",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
     "start": "expo start",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test test/*.test.ts"
+    "test": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test test/*.test.ts",
+    "export:android": "expo export --platform android --output-dir dist-tmp"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

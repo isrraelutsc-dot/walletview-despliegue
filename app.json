@@ -3,6 +3,22 @@
     "name": "WalletView",
     "slug": "walletview",
     "version": "1.0.0",
-    "orientation": "portrait"
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.isrraelutsc.walletview",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#12213F"
+      },
+      "permissions": []
+    },
+    "ios": {
+      "bundleIdentifier": "com.isrraelutsc.walletview",
+      "buildNumber": "1",
+      "supportsTablet": false
+    }
   }
 }
