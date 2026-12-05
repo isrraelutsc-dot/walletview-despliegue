@@ -1,2 +1,12 @@
 node_modules/
 .expo/
+dist-tmp/
+# Secretos: NUNCA se suben al repositorio
+secrets/
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+google-play-service-account.json
+.env
+.env.*

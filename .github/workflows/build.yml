@@ -1,0 +1,35 @@
+name: Build y entrega WalletView
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+jobs:
+  validar:
+    name: Validar (tipos y pruebas)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+  empaquetar:
+    name: Empaquetar AAB con EAS (solo en etiquetas vX.Y.Z)
+    needs: validar
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}      # se guarda en Settings > Secrets, nunca en el código
+      - run: npm ci
+      - run: eas build --platform android --profile production --non-interactive --no-wait
