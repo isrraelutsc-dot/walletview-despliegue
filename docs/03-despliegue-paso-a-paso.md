@@ -25,7 +25,7 @@ Herramientas: **Expo EAS** (build y envío) y **GitHub Actions** (automatizació
 
 `.github/workflows/build.yml` hace dos trabajos:
 1. **validar**, en cada *pull request* y en `main`: `npm ci`, `typecheck` y `npm test`. Si algo falla, no se empaqueta.
-2. **empaquetar**, solo cuando se crea una etiqueta `v*` (por ejemplo `v1.0.1`): lanza `eas build` en producción con el token guardado como *secret* `EXPO_TOKEN`.
+2. **empaquetar**, solo cuando se crea una etiqueta `v*` (por ejemplo `v1.0.1`) **y** el repositorio tiene la variable `EAS_HABILITADO=true`: lanza `eas build` en producción con el token guardado como *secret* `EXPO_TOKEN`. En este proyecto escolar la variable no está activada porque no hay cuenta de EAS contratada, por lo que el trabajo se omite en lugar de fallar.
 
 De esta forma una versión publicada siempre sale de un commit con pruebas verdes y una etiqueta que la identifica.
 

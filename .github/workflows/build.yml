@@ -21,7 +21,9 @@ jobs:
   empaquetar:
     name: Empaquetar AAB con EAS (solo en etiquetas vX.Y.Z)
     needs: validar
-    if: startsWith(github.ref, 'refs/tags/v')
+    # Solo corre si el repositorio tiene la variable EAS_HABILITADO=true (y el secret EXPO_TOKEN).
+    # Así el proyecto escolar no falla por no tener cuenta de EAS.
+    if: startsWith(github.ref, 'refs/tags/v') && vars.EAS_HABILITADO == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
